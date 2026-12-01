@@ -38,7 +38,7 @@ export const pl: Content = {
     yearsNote: "komercyjnej pracy nad aplikacjami webowymi",
     stats: [
       { value: "5", label: "projekty komercyjne" },
-      { value: "8", label: "projekty prywatne" },
+      { value: "9", label: "projekty prywatne" },
     ],
     competenciesKicker: "W czym jestem dobry",
     competencies: [
@@ -83,6 +83,7 @@ export const pl: Content = {
       { label: "Formularze", items: stackItems.forms },
       { label: "Backend", items: stackItems.backend },
       { label: "Narzędzia", items: stackItems.tools },
+      { label: "Chmura i CI/CD", items: stackItems.cloud },
       { label: "AI", items: stackItems.ai },
     ],
   },
@@ -249,6 +250,32 @@ export const pl: Content = {
         tags: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS", "TipTap"],
       },
       {
+        id: "job-coast",
+        ...projectMedia["job-coast"],
+        title: "Job Coast",
+        desc: "Aplikacja, która porównuje ofertę pracy z twoim profilem: model AI ocenia dopasowanie i wypisuje mocne strony oraz ryzyka, a rozszerzenie do Chrome analizuje ogłoszenie otwarte w przeglądarce.",
+        details: [
+          "Narzędzie do szukania pracy: zapisujesz profil (umiejętności, doświadczenie, minimalną stawkę) i każdą ofertę dostajesz z oceną dopasowania, rekomendacją i listą rzeczy do przygotowania przed rozmową. Zapisane oferty trafiają do trackera ze statusami rekrutacji, datą aplikacji, notatkami i celami do odhaczenia.",
+        ],
+        highlights: [
+          "Analiza oferty z linku, wklejonego tekstu albo otwartej strony: ocena dopasowania, rekomendacja, mocne strony, ryzyka i cele do przygotowania.",
+          "Model Claude w Amazon Bedrock odpowiada w ustalonej strukturze JSON, sprawdzanej schematem Zod.",
+          "Rozszerzenie do Chrome (Manifest V3): czyta stronę dopiero po kliknięciu ikony, loguje się przez aplikację krótkotrwałym tokenem i otwiera wynik w aplikacji.",
+          "Backend serverless na AWS: API w Hono na Lambdzie za API Gateway, logowanie w Cognito, dane w DynamoDB, frontend z S3 przez CloudFront.",
+          "Cała infrastruktura w AWS CDK jako dwa środowiska, produkcyjne i deweloperskie. GitHub Actions buduje projekt, uruchamia linter i testy, a potem wdraża zmiany na AWS przez OIDC.",
+          "Testy jednostkowe oraz testy end-to-end w Playwright.",
+          "Monorepo (pnpm, Turborepo) ze wspólnymi schematami Zod dla aplikacji, API i rozszerzenia. Typy klienta API są generowane z dokumentu OpenAPI.",
+        ],
+        tags: [
+          "React",
+          "TypeScript",
+          "AWS",
+          "AWS CDK",
+          "Amazon Bedrock",
+          "GitHub Actions",
+        ],
+      },
+      {
         id: "chess-outplay",
         ...projectMedia["chess-outplay"],
         title: "Chess Outplay",
@@ -296,7 +323,13 @@ export const pl: Content = {
           "Formularz kontaktowy z wysyłką e-mail i ochroną reCAPTCHA.",
           "Animacje interfejsu w Framer Motion.",
         ],
-        tags: ["Next.js", "TypeScript", "Sanity", "styled-components", "Framer Motion"],
+        tags: [
+          "Next.js",
+          "TypeScript",
+          "Sanity",
+          "styled-components",
+          "Framer Motion",
+        ],
       },
       {
         id: "budapp",

@@ -46,14 +46,20 @@ export const stackItems = {
     { name: "Stripe", slug: "stripe" },
     { name: "Sentry", slug: "sentry" },
     { name: "Storybook", slug: "storybook" },
-    { name: "Docker", slug: "docker" },
-    { name: "Vercel", slug: "vercel" },
     { name: "Supabase", slug: "supabase" },
     { name: "Firebase", slug: "firebase" },
+  ],
+  cloud: [
+    { name: "AWS", slug: "aws" },
+    { name: "AWS CDK", slug: null, image: "/tech/aws-cdk.png" },
+    { name: "GitHub Actions", slug: "githubactions" },
+    { name: "Vercel", slug: "vercel" },
+    { name: "Docker", slug: "docker" },
   ],
   ai: [
     { name: "Claude Code", slug: "claude" },
     { name: "GitHub Copilot", slug: "githubcopilot" },
+    { name: "Amazon Bedrock", slug: "bedrock" },
     { name: "fal.ai", slug: "fal" },
   ],
 } satisfies Record<string, StackItem[]>;

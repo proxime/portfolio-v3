@@ -23,6 +23,21 @@ export const projectMedia = {
     ],
     demoUrl: "https://naszedania.pl",
   },
+  "job-coast": {
+    status: "live",
+    // Taken on sample data with fictional companies; the job board in the extension shots is made up too.
+    images: [
+      "/projects/job-coast-contracts.png",
+      "/projects/job-coast-analyze.png",
+      "/projects/job-coast-extension.png",
+      "/projects/job-coast-extension-ready.png",
+      "/projects/job-coast-briefing.png",
+      "/projects/job-coast-contract.png",
+      "/projects/job-coast-profile.png",
+    ],
+    demoUrl: "https://d1hrxgdy6fm27g.cloudfront.net",
+    codeUrl: "https://github.com/proxime/ai-job-matcher",
+  },
   "chess-outplay": {
     status: "live",
     images: [
@@ -30,6 +45,7 @@ export const projectMedia = {
       "/projects/chess-outplay-setup.png",
     ],
     demoUrl: "https://chess-outplay.vercel.app",
+    codeUrl: "https://github.com/proxime/chess-outplay",
   },
   korepetycje: {
     status: "live",
@@ -67,6 +83,7 @@ export const projectMedia = {
     status: "wip",
   },
   budapp: {
+    status: "wip",
     images: [
       "/projects/budapp-dashboard.png",
       "/projects/budapp-zlecenia.png",
@@ -77,6 +94,7 @@ export const projectMedia = {
     ],
   },
   "wnetrza-ai": {
+    status: "wip",
     images: [
       "/projects/wnetrza-ai-1.png",
       "/projects/wnetrza-ai-2.png",

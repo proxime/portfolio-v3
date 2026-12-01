@@ -38,7 +38,7 @@ export const en: Content = {
     yearsNote: "of commercial work on web applications",
     stats: [
       { value: "5", label: "commercial projects" },
-      { value: "8", label: "personal projects" },
+      { value: "9", label: "personal projects" },
     ],
     competenciesKicker: "What I'm good at",
     competencies: [
@@ -83,6 +83,7 @@ export const en: Content = {
       { label: "Forms", items: stackItems.forms },
       { label: "Backend", items: stackItems.backend },
       { label: "Tools", items: stackItems.tools },
+      { label: "Cloud & CI/CD", items: stackItems.cloud },
       { label: "AI", items: stackItems.ai },
     ],
   },
@@ -247,6 +248,32 @@ export const en: Content = {
           "Supabase: Postgres database, authentication, file storage and edge functions with rate limits.",
         ],
         tags: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS", "TipTap"],
+      },
+      {
+        id: "job-coast",
+        ...projectMedia["job-coast"],
+        title: "Job Coast",
+        desc: "An app that compares a job offer with your profile: an AI model scores the match and lists strengths and risks, and a Chrome extension analyzes the offer you have open in the browser.",
+        details: [
+          "A tool for job hunting: you save a profile (skills, experience, minimum rate) and get every offer back with a match score, a recommendation and a list of things to prepare before the interview. Saved offers go to a tracker with recruitment statuses, the application date, notes and objectives to tick off.",
+        ],
+        highlights: [
+          "Analysis of an offer from a link, pasted text or the open page: a match score, a recommendation, strengths, risks and objectives to prepare.",
+          "A Claude model in Amazon Bedrock answers in a fixed JSON structure, validated with a Zod schema.",
+          "Chrome extension (Manifest V3): it reads a page only after you click its icon, signs in through the web app with a short-lived token and opens the result in the app.",
+          "Serverless backend on AWS: a Hono API on Lambda behind API Gateway, sign-in with Cognito, data in DynamoDB, frontend served from S3 through CloudFront.",
+          "The whole infrastructure in AWS CDK as two environments, production and development. GitHub Actions builds the project, runs the linter and the tests, and then deploys the changes to AWS through OIDC.",
+          "Unit tests and end-to-end tests in Playwright.",
+          "A monorepo (pnpm, Turborepo) with Zod schemas shared by the app, the API and the extension. The API client types are generated from an OpenAPI document.",
+        ],
+        tags: [
+          "React",
+          "TypeScript",
+          "AWS",
+          "AWS CDK",
+          "Amazon Bedrock",
+          "GitHub Actions",
+        ],
       },
       {
         id: "chess-outplay",
