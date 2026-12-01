@@ -66,8 +66,6 @@ export function ProjectGallery({ images, title, copy }: GalleryProps) {
               src={src}
               alt={`${title}: ${copy.imageLabel} ${i + 1}`}
               fill
-              quality={90}
-              sizes="(min-width: 768px) 720px, 100vw"
               // Shown whole: screenshots that are not 16:10 get bars instead of being cropped and scaled up.
               className="object-contain"
             />

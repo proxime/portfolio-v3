@@ -52,8 +52,6 @@ function StatusBadge({
 
 /**
  * First screenshot of a project. On a card it fills the frame (cropped); in the dialog it is shown whole.
- * The card asks for more pixels than its width: a screenshot wider than 16:10 is scaled up to cover
- * the frame, and a variant picked for the frame width alone would come out blurry.
  */
 function Thumbnail({
   project,
@@ -74,12 +72,6 @@ function Thumbnail({
           src={image}
           alt={project.title}
           fill
-          quality={90}
-          sizes={
-            variant === "card"
-              ? "(min-width: 1024px) 520px, (min-width: 640px) 70vw, 140vw"
-              : "(min-width: 768px) 720px, 100vw"
-          }
           className={variant === "card" ? "object-cover object-top" : "object-contain"}
         />
       </div>

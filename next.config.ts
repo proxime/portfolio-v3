@@ -5,8 +5,9 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: {
-    // 90 is used for project screenshots, where small interface text has to stay sharp.
-    qualities: [75, 90],
+    // Screenshots are converted to WebP ahead of time (npm run screenshots) and served as they are,
+    // so the site does not depend on the hosting's image optimization quota.
+    unoptimized: true,
   },
   turbopack: {
     rules: {

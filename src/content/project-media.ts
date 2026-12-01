@@ -4,8 +4,9 @@ import type { ProjectItem } from "./types";
  * Everything about a project that does not depend on the language: status badge, screenshots and links.
  * Kept in one place so the Polish and English versions cannot drift apart. Texts live in pl.ts and en.ts.
  *
- * - images: files in /public/projects, ideally 16:10. The first is the card thumbnail;
- *   more than one turns the details dialog into a gallery.
+ * - images: WebP files in /public/projects, ideally 16:10. The first is the card thumbnail;
+ *   more than one turns the details dialog into a gallery. Drop a new PNG or JPEG into the folder
+ *   and run `npm run screenshots` to convert it.
  * - codeUrl: leave out for private repositories.
  */
 type ProjectMedia = Pick<
@@ -17,9 +18,9 @@ export const projectMedia = {
   "nasze-dania": {
     status: "live",
     images: [
-      "/projects/nasze-dania-v2.jpg",
-      "/projects/nasze-dania-v2-przepisy.jpg",
-      "/projects/nasze-dania-v2-przepis.jpg",
+      "/projects/nasze-dania-v2.webp",
+      "/projects/nasze-dania-v2-przepisy.webp",
+      "/projects/nasze-dania-v2-przepis.webp",
     ],
     demoUrl: "https://naszedania.pl",
   },
@@ -27,13 +28,13 @@ export const projectMedia = {
     status: "live",
     // Taken on sample data with fictional companies; the job board in the extension shots is made up too.
     images: [
-      "/projects/job-coast-contracts.png",
-      "/projects/job-coast-analyze.png",
-      "/projects/job-coast-extension.png",
-      "/projects/job-coast-extension-ready.png",
-      "/projects/job-coast-briefing.png",
-      "/projects/job-coast-contract.png",
-      "/projects/job-coast-profile.png",
+      "/projects/job-coast-contracts.webp",
+      "/projects/job-coast-analyze.webp",
+      "/projects/job-coast-extension.webp",
+      "/projects/job-coast-extension-ready.webp",
+      "/projects/job-coast-briefing.webp",
+      "/projects/job-coast-contract.webp",
+      "/projects/job-coast-profile.webp",
     ],
     demoUrl: "https://d1hrxgdy6fm27g.cloudfront.net",
     codeUrl: "https://github.com/proxime/ai-job-matcher",
@@ -41,8 +42,8 @@ export const projectMedia = {
   "chess-outplay": {
     status: "live",
     images: [
-      "/projects/chess-outplay.png",
-      "/projects/chess-outplay-setup.png",
+      "/projects/chess-outplay.webp",
+      "/projects/chess-outplay-setup.webp",
     ],
     demoUrl: "https://chess-outplay.vercel.app",
     codeUrl: "https://github.com/proxime/chess-outplay",
@@ -50,12 +51,12 @@ export const projectMedia = {
   korepetycje: {
     status: "live",
     images: [
-      "/projects/korepetycje-dzis.png",
-      "/projects/korepetycje-kalendarz.png",
-      "/projects/korepetycje-uczniowie.png",
-      "/projects/korepetycje-uczen.png",
-      "/projects/korepetycje-historia.png",
-      "/projects/korepetycje-zadania.png",
+      "/projects/korepetycje-dzis.webp",
+      "/projects/korepetycje-kalendarz.webp",
+      "/projects/korepetycje-uczniowie.webp",
+      "/projects/korepetycje-uczen.webp",
+      "/projects/korepetycje-historia.webp",
+      "/projects/korepetycje-zadania.webp",
     ],
     // Separate instance with sample data; the real one stays private.
     demoUrl: "https://korepetycje-demo.vercel.app",
@@ -63,20 +64,20 @@ export const projectMedia = {
   "7ab": {
     status: "live",
     images: [
-      "/projects/7ab.jpg",
-      "/projects/7ab-uslugi.jpg",
-      "/projects/7ab-realizacje.jpg",
+      "/projects/7ab.webp",
+      "/projects/7ab-uslugi.webp",
+      "/projects/7ab-realizacje.webp",
     ],
     demoUrl: "https://www.7ab.eu",
   },
   "kotor-remix": {
     status: "wip",
     images: [
-      "/projects/kotor2-dantooine.jpg",
-      "/projects/kotor2-onderon.jpg",
-      "/projects/kotor2-nar-shaddaa.jpg",
-      "/projects/kotor2-telos.jpg",
-      "/projects/kotor2-ravager.jpg",
+      "/projects/kotor2-dantooine.webp",
+      "/projects/kotor2-onderon.webp",
+      "/projects/kotor2-nar-shaddaa.webp",
+      "/projects/kotor2-telos.webp",
+      "/projects/kotor2-ravager.webp",
     ],
   },
   "swtor-pl": {
@@ -85,20 +86,20 @@ export const projectMedia = {
   budapp: {
     status: "wip",
     images: [
-      "/projects/budapp-dashboard.png",
-      "/projects/budapp-zlecenia.png",
-      "/projects/budapp-zlecenie.png",
-      "/projects/budapp-wycena.png",
-      "/projects/budapp-kalkulatory.png",
-      "/projects/budapp-pracownicy.png",
+      "/projects/budapp-dashboard.webp",
+      "/projects/budapp-zlecenia.webp",
+      "/projects/budapp-zlecenie.webp",
+      "/projects/budapp-wycena.webp",
+      "/projects/budapp-kalkulatory.webp",
+      "/projects/budapp-pracownicy.webp",
     ],
   },
   "wnetrza-ai": {
     status: "wip",
     images: [
-      "/projects/wnetrza-ai-1.png",
-      "/projects/wnetrza-ai-2.png",
-      "/projects/wnetrza-ai-3.png",
+      "/projects/wnetrza-ai-1.webp",
+      "/projects/wnetrza-ai-2.webp",
+      "/projects/wnetrza-ai-3.webp",
     ],
   },
 } satisfies Record<string, ProjectMedia>;
