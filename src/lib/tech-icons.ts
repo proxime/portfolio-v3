@@ -95,7 +95,19 @@ const customIcons: Record<string, TechIconData> = {
   },
 };
 
-/** Brand colours darker than this are unreadable on the page background, so the logo is drawn white. */
+/** Brand colours that are too dark for the graphite background, lightened just enough to stay recognisable. */
+const lightenedColors: Record<string, string> = {
+  apollographql: "#8377b7",
+  firebase: "#e0411a",
+  graphql: "#e41aa2",
+  nestjs: "#e33960",
+  postgresql: "#5478e4",
+  redux: "#916ec9",
+  typescript: "#3b7fc9",
+  zod: "#5b7ebd",
+};
+
+/** Any other brand colour darker than this is unreadable there, so the logo is drawn white. */
 const MIN_BRIGHTNESS = 0.3;
 
 function brightness(hex: string): number {
@@ -113,7 +125,7 @@ export function getTechIcon(slug: string | null): TechIconData | null {
   if (!icon) return null;
   return {
     path: icon.path,
-    color: brightness(icon.hex) < MIN_BRIGHTNESS ? "#ffffff" : `#${icon.hex}`,
+    color: lightenedColors[slug] ?? (brightness(icon.hex) < MIN_BRIGHTNESS ? "#ffffff" : `#${icon.hex}`),
   };
 }
 

@@ -22,6 +22,8 @@ Ten dokument opisuje tylko odstępstwa od README i decyzje, których README nie 
 
 ## Odstępstwa od README
 
+> Od 2026-12-29 strona ma nowy wygląd (jasny motyw, Archivo, żółty akcent). Opisy wyglądu, animacji i kolejności sekcji poniżej dotyczą pierwszej wersji; aktualne wartości są w `src/app/globals.css`.
+
 ### Języki
 
 - Dwa adresy zamiast przełączania w przeglądarce: `/` po polsku, `/en` po angielsku. Bez `localStorage`.

@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, type SubmitEvent, useActionState, useState } from "react";
+import { type ReactNode, type SubmitEvent, useActionState, useEffect, useState } from "react";
 import { sendContactMessage } from "@/app/actions";
 import type { ContactFormCopy } from "@/content/types";
 import {
@@ -16,7 +16,8 @@ import { Icon } from "./Icon";
 
 const initialState: ContactState = { status: "idle" };
 const fields: ContactField[] = ["name", "email", "message"];
-const labelClass = "text-xs font-medium uppercase tracking-widest text-zinc-500";
+/** How long the button keeps its "sent" label. */
+const SENT_MS = 4000;
 
 function readForm(form: HTMLFormElement) {
   const data = new FormData(form);
@@ -25,15 +26,25 @@ function readForm(form: HTMLFormElement) {
 }
 
 /** Label, control and the error message under it. The control is tied to the message for screen readers. */
-function Field({ id, label, error, children }: { id: string; label: string; error?: string; children: ReactNode }) {
+function Field({
+  id,
+  label,
+  error,
+  children,
+}: {
+  id: string;
+  label: string;
+  error?: string;
+  children: ReactNode;
+}) {
   return (
-    <div className="flex flex-col gap-2">
-      <label htmlFor={id} className={labelClass}>
+    <div className="grid content-start gap-1.5">
+      <label htmlFor={id} className="font-semibold">
         {label}
       </label>
       {children}
       {error && (
-        <p id={`${id}-error`} className="text-sm leading-snug text-rose-300">
+        <p id={`${id}-error`} className="text-base/[1.4] text-error">
           {error}
         </p>
       )}
@@ -47,12 +58,20 @@ export function ContactForm({ copy, email }: { copy: ContactFormCopy; email: str
   const [clientErrors, setClientErrors] = useState<ContactErrors | null>(null);
   // Fields changed since the last submit attempt: their errors and the "sent" label are dropped.
   const [edited, setEdited] = useState<ContactField[]>([]);
+  // The last successful result whose "sent" label has already been shown long enough.
+  const [acknowledged, setAcknowledged] = useState<ContactState | null>(null);
+
+  useEffect(() => {
+    if (state.status !== "sent") return;
+    const timer = setTimeout(() => setAcknowledged(state), SENT_MS);
+    return () => clearTimeout(timer);
+  }, [state]);
 
   // React resets the form after every action, so a failed submission restores what was typed.
   const values = state.status === "error" ? state.values : undefined;
   const serverErrors = state.status === "error" && state.error === "validation" ? state.errors : {};
   const errors = clientErrors ?? serverErrors;
-  const sent = state.status === "sent" && edited.length === 0 && !pending;
+  const sent = state.status === "sent" && state !== acknowledged && edited.length === 0 && !pending;
 
   const messageFor = (field: ContactField) => {
     const code = errors[field];
@@ -90,9 +109,9 @@ export function ContactForm({ copy, email }: { copy: ContactFormCopy; email: str
       }}
       // Browser validation bubbles are off; every message is rendered by the form in the page's language.
       noValidate
-      className="card card-static flex flex-col gap-5 p-6 md:p-8"
+      className="grid content-start gap-5"
     >
-      <div className="grid items-start gap-5 sm:grid-cols-2">
+      <div className="grid gap-5 sm:grid-cols-2">
         <Field id="contact-name" label={copy.name} error={messageFor("name")}>
           <input
             id="contact-name"
@@ -126,23 +145,30 @@ export function ContactForm({ copy, email }: { copy: ContactFormCopy; email: str
         <textarea
           id="contact-message"
           name="message"
-          rows={4}
+          rows={5}
           required
           maxLength={MESSAGE_MAX}
           placeholder={copy.messagePh}
           defaultValue={values?.message}
-          className="field resize-none"
+          className="field"
           {...invalidProps("message")}
         />
       </Field>
 
       {/* Honeypot: hidden from people and assistive technology, filled only by bots. */}
-      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+      <input
+        type="text"
+        name="website"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="hidden"
+      />
 
       {state.status === "error" && state.error === "send" && !pending && (
-        <p role="alert" className="text-sm leading-relaxed text-rose-300">
+        <p role="alert" className="text-base text-error">
           {copy.errorSend} {copy.errorFallback}{" "}
-          <a href={`mailto:${email}`} className="font-mono underline underline-offset-4 hover:text-rose-200">
+          <a href={`mailto:${email}`} className="link wrap-anywhere">
             {email}
           </a>
           .
@@ -152,20 +178,10 @@ export function ContactForm({ copy, email }: { copy: ContactFormCopy; email: str
       <button
         type="submit"
         disabled={pending}
-        className="btn-grad inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-xl font-semibold text-white"
+        className={`btn btn-accent justify-self-start ${sent ? "is-sent" : ""}`}
       >
-        {pending && (
-          <span
-            aria-hidden="true"
-            className="h-4 w-4 rounded-full border-2 border-white/30 border-t-white motion-safe:animate-spin"
-          />
-        )}
-        {/* The key restarts the label's fade whenever the state changes. */}
-        <span key={pending ? "sending" : sent ? "sent" : "send"} aria-live="polite" className="label-in">
-          {pending ? copy.sending : sent ? copy.sent : copy.send}
-        </span>
-        {sent && <Icon name="check" className="draw-check h-4 w-4" />}
-        {!pending && !sent && <Icon name="arrowUpRight" className="h-4 w-4" />}
+        {sent && <Icon name="check" className="draw-check size-5.5 text-accent" strokeWidth={3} />}
+        <span aria-live="polite">{pending ? copy.sending : sent ? copy.sent : copy.send}</span>
       </button>
     </form>
   );

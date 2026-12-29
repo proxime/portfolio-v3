@@ -5,7 +5,6 @@ export type Lang = "pl" | "en";
 
 export type Competency = {
   id: string;
-  icon: IconName;
   title: string;
   desc: string;
 };
@@ -44,11 +43,11 @@ export type ProjectItem = {
   /** Bullet points in the details dialog. */
   highlights?: string[];
   tags: string[];
-  /** Badge on the thumbnail; leave out for a project that is neither live nor in progress. */
+  /** Label above the title; leave out for a project that is neither live nor in progress. */
   status?: "live" | "wip";
   /**
    * Screenshots in /public (16:10). The first one is the card thumbnail; with more than one
-   * the details dialog shows a gallery. Without any, the striped placeholder is shown.
+   * the details dialog shows a gallery. Without any, the card shows the project's name instead.
    */
   images?: string[];
   demoUrl?: string;
@@ -86,18 +85,33 @@ export type NavCopy = {
   projects: string;
   contact: string;
   cv: string;
-  menuLabel: string;
+};
+
+/** Labels of the interface itself; several are only read by screen readers. */
+export type UiCopy = {
+  menu: string;
+  close: string;
+  mainNav: string;
+  footerNav: string;
+  language: string;
   /** Accessible name of the link to the other language version. */
-  langLabel: string;
+  otherLanguage: string;
+  /** Heading above a list of technologies. */
+  technologies: string;
+  editorFiles: string;
+  /** Status bar of the code editor, e.g. "Wiersz 14". */
+  editorLine: string;
 };
 
 export type Content = {
   meta: { title: string; description: string };
   nav: NavCopy;
+  ui: UiCopy;
   hero: {
-    /** Comment next to `available: true` in the hero code card. */
+    /** Comment next to `available: true` in the hero code editor. */
     availability: string;
-    overline: string;
+    /** Shown in contact.ts in the hero code editor. */
+    location: string;
     role: string;
     value: string;
     ctaPrimary: string;
@@ -106,11 +120,10 @@ export type Content = {
   about: {
     heading: string;
     bio: [string, string];
+    /** Years of experience as a number, for the hero code editor. */
     years: string;
-    yearsLabel: string;
-    yearsNote: string;
-    stats: [{ value: string; label: string }, { value: string; label: string }];
-    competenciesKicker: string;
+    facts: { value: string; label: string }[];
+    competenciesHeading: string;
     competencies: Competency[];
   };
   stack: { heading: string; groups: StackGroup[] };
@@ -122,13 +135,12 @@ export type Content = {
     demo: string;
     code: string;
     viewGithub: string;
-    details: string;
-    close: string;
     prevImage: string;
     nextImage: string;
     /** Used in accessible names, e.g. "Zdjęcie 2 / 3". */
     imageLabel: string;
-    thumbLabel: string;
+    /** Accessible name of the gallery in the details dialog. */
+    gallery: string;
     items: ProjectItem[];
   };
   contact: {

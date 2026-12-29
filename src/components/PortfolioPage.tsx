@@ -16,16 +16,16 @@ export function PortfolioPage({ lang }: { lang: Lang }) {
 
   return (
     <>
-      <Nav nav={t.nav} lang={lang} />
+      <Nav nav={t.nav} ui={t.ui} lang={lang} />
       <main>
-        <Hero hero={t.hero} stack={heroStack} years={t.about.years} />
+        <Hero hero={t.hero} ui={t.ui} stack={heroStack} years={t.about.years} />
         <About about={t.about} />
-        <Experience experience={t.experience} />
+        <Experience experience={t.experience} ui={t.ui} />
         <TechStack stack={t.stack} />
-        <Projects projects={t.projects} />
+        <Projects projects={t.projects} ui={t.ui} />
         <Contact contact={t.contact} />
       </main>
-      <Footer nav={t.nav} />
+      <Footer nav={t.nav} ui={t.ui} />
     </>
   );
 }

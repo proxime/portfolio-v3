@@ -1,42 +1,46 @@
 import { site } from "@/content/site";
 import type { Content } from "@/content/types";
 import { ContactForm } from "./ContactForm";
-import { Icon } from "./Icon";
-import { SectionHead, sectionClass } from "./SectionHead";
-import { SocialLinks } from "./SocialLinks";
+import { Section } from "./Section";
 
-const contactRowClass = "group inline-flex w-fit max-w-full items-center gap-3 text-zinc-100";
-const contactIconClass =
-  "grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.03] text-zinc-300 transition-colors group-hover:border-violet-400/40 group-hover:bg-violet-500/10 group-hover:text-violet-300";
-const contactTextClass = "break-all font-mono text-base transition-colors group-hover:text-violet-300 sm:text-lg";
+const profileClass = "link inline-block py-2 font-semibold";
 
 export function Contact({ contact }: { contact: Content["contact"] }) {
   return (
-    <section id="contact" className={sectionClass}>
-      <SectionHead heading={contact.heading} />
-
-      <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
-        <div className="flex flex-col gap-8">
-          <p className="text-pretty text-2xl font-light leading-snug text-zinc-200 md:text-3xl">{contact.lead}</p>
-          <div className="flex flex-col gap-3">
-            <a href={`mailto:${site.email}`} className={contactRowClass}>
-              <span className={contactIconClass}>
-                <Icon name="mail" className="h-5 w-5" />
-              </span>
-              <span className={contactTextClass}>{site.email}</span>
+    <Section id="contact" heading={contact.heading} surface="deep">
+      <div className="grid gap-x-[clamp(40px,7vw,112px)] gap-y-12 wide:grid-cols-2">
+        <div>
+          <p className="text-[clamp(20px,2vw,25px)]/[1.45] text-pretty">{contact.lead}</p>
+          <p className="mt-7">
+            <a
+              href={`mailto:${site.email}`}
+              className="link inline-block text-[clamp(22px,2.6vw,32px)] font-bold wrap-anywhere"
+            >
+              {site.email}
             </a>
-            <a href={`tel:${site.phone.replace(/\s/g, "")}`} className={contactRowClass}>
-              <span className={contactIconClass}>
-                <Icon name="phone" className="h-5 w-5" />
-              </span>
-              <span className={contactTextClass}>{site.phone}</span>
+          </p>
+          <p className="mt-3">
+            <a
+              href={`tel:${site.phone.replace(/\s/g, "")}`}
+              className="link inline-block text-[clamp(20px,2vw,25px)] font-bold tabular-nums"
+            >
+              {site.phone}
             </a>
-          </div>
-          <SocialLinks />
+          </p>
+          <p className="mt-5 flex gap-7">
+            <a href={site.github} target="_blank" rel="noopener noreferrer" className={profileClass}>
+              GitHub
+            </a>
+            {site.linkedin && (
+              <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className={profileClass}>
+                LinkedIn
+              </a>
+            )}
+          </p>
         </div>
 
         <ContactForm copy={contact.form} email={site.email} />
       </div>
-    </section>
+    </Section>
   );
 }

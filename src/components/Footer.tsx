@@ -1,7 +1,7 @@
 import { cacheLife } from "next/cache";
 import { fullName, site } from "@/content/site";
-import type { NavCopy } from "@/content/types";
-import { SocialLinks } from "./SocialLinks";
+import type { NavCopy, UiCopy } from "@/content/types";
+import { Icon } from "./Icon";
 
 /** Reading the clock is not allowed in a prerendered shell, so the year is a cached value refreshed daily. */
 async function CurrentYear() {
@@ -10,43 +10,53 @@ async function CurrentYear() {
   return new Date().getFullYear();
 }
 
-export function Footer({ nav }: { nav: NavCopy }) {
-  const links = [
-    ["about", nav.about],
-    ["experience", nav.experience],
-    ["skills", nav.skills],
-    ["projects", nav.projects],
-    ["contact", nav.contact],
+export function Footer({ nav, ui }: { nav: NavCopy; ui: UiCopy }) {
+  const profiles = [
+    { icon: "github", label: "GitHub", href: site.github },
+    { icon: "linkedin", label: "LinkedIn", href: site.linkedin },
   ] as const;
 
   return (
-    <footer className="relative border-t border-white/[0.06]">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-6 py-12 md:flex-row">
-        <a
-          href="#top"
-          className="text-center font-display font-bold leading-[1.05] md:text-left"
-        >
-          <span className="block text-[15px] text-zinc-100">
+    <footer data-surface="deep" className="text-base">
+      <div className="wrap">
+        <div className="grid justify-items-center gap-7 border-t border-line pt-12 pb-9 text-center wide:grid-cols-[1fr_auto_1fr] wide:items-center wide:gap-x-6 wide:gap-y-11">
+          <a
+            href="#top"
+            className="link-plain text-lg/[1.1] font-[750] font-stretch-[112%] wide:justify-self-start wide:text-left"
+          >
             {site.firstName}
-          </span>
-          <span className="grad-text block text-[15px]">{site.lastName}</span>
-        </a>
-        <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-          {links.map(([id, label]) => (
-            <a
-              key={id}
-              href={`#${id}`}
-              className="text-sm text-zinc-400 transition-colors hover:text-zinc-100"
-            >
-              {label}
-            </a>
-          ))}
-        </nav>
-        <SocialLinks size="sm" />
+            <br />
+            {site.lastName}
+          </a>
+          <nav aria-label={ui.footerNav} className="flex flex-wrap justify-center gap-x-7 gap-y-2.5">
+            {(["about", "experience", "skills", "projects", "contact"] as const).map((id) => (
+              <a key={id} href={`#${id}`} className="link-plain py-1">
+                {nav[id]}
+              </a>
+            ))}
+          </nav>
+          <div className="flex gap-2 wide:-mr-2.75 wide:justify-self-end">
+            {profiles.map(
+              ({ icon, label, href }) =>
+                href && (
+                  <a
+                    key={icon}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="grid size-11 place-items-center hover:bg-accent hover:text-on-accent"
+                  >
+                    <Icon name={icon} className="size-5.5" />
+                  </a>
+                ),
+            )}
+          </div>
+          <p className="text-[15px] text-muted wide:col-span-full">
+            © <CurrentYear /> {fullName}
+          </p>
+        </div>
       </div>
-      <p className="mx-auto max-w-6xl px-6 pb-8 text-center text-xs text-zinc-500">
-        © <CurrentYear /> {fullName}
-      </p>
     </footer>
   );
 }

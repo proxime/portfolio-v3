@@ -4,239 +4,80 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import type { Content, ProjectItem } from "@/content/types";
-import { Icon } from "./Icon";
-import { ProjectGallery } from "./ProjectGallery";
+import { ProjectDetails } from "./ProjectDetails";
+import { ProjectLinks, ProjectStatus } from "./ProjectParts";
 
-type ProjectsCopy = Content["projects"];
-
-const glows = [
-  "radial-gradient(circle at 30% 30%, rgba(59,130,246,.5), transparent 60%)",
-  "radial-gradient(circle at 70% 40%, rgba(139,92,246,.5), transparent 60%)",
-  "radial-gradient(circle at 40% 60%, rgba(99,102,241,.5), transparent 60%)",
-];
-
-const linkClass =
-  "inline-flex items-center gap-1.5 text-sm font-medium text-zinc-200 transition-colors hover:text-violet-300";
-const tagClass =
-  "rounded-md border border-white/[0.06] bg-white/[0.04] px-2 py-1 font-mono text-[11px] font-medium text-zinc-300";
-
-/**
- * `onImage` gives the badge a dark backdrop: over a screenshot (which may be light)
- * the tinted, see-through version is unreadable.
- */
-function StatusBadge({
-  project,
-  copy,
-  onImage = false,
-  className = "",
-}: {
-  project: ProjectItem;
-  copy: ProjectsCopy;
-  onImage?: boolean;
-  className?: string;
-}) {
-  if (!project.status) return null;
-  const live = project.status === "live";
-  const tint = live ? "bg-emerald-400/12" : "bg-amber-400/12";
-  return (
-    <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold tracking-wide ${
-        live ? "border-emerald-400/30 text-emerald-300" : "border-amber-400/30 text-amber-300"
-      } ${onImage ? "bg-[#0a0a0f]/85 backdrop-blur-sm" : tint} ${className}`}
-    >
-      <span className={`h-1.5 w-1.5 rounded-full ${live ? "bg-emerald-400" : "bg-amber-400"}`} />
-      {live ? copy.statusLive : copy.statusWip}
-    </span>
-  );
-}
-
-/**
- * First screenshot of a project. On a card it fills the frame (cropped); in the dialog it is shown whole.
- */
-function Thumbnail({
-  project,
-  copy,
-  glow,
-  variant,
-}: {
-  project: ProjectItem;
-  copy: ProjectsCopy;
-  glow: string;
-  variant: "card" | "dialog";
-}) {
+/** First screenshot, cropped from the top left corner. A project without one shows its name instead. */
+function Thumbnail({ project }: { project: ProjectItem }) {
   const image = project.images?.[0];
-  if (image) {
-    return (
-      <div className="thumb">
-        <Image
-          src={image}
-          alt={project.title}
-          fill
-          className={variant === "card" ? "object-cover object-top" : "object-contain"}
-        />
-      </div>
-    );
-  }
-  // Striped placeholder until the project gets a screenshot.
   return (
-    <div className="thumb" aria-hidden="true">
-      <div className="thumb-stripes" />
-      <div className="thumb-glow" style={{ background: glow }} />
-      <span className="relative font-mono text-[11px] uppercase tracking-widest text-zinc-500">{copy.thumbLabel}</span>
+    <div className="shot">
+      {image ? (
+        <Image src={image} alt="" fill className="object-cover object-left-top" />
+      ) : (
+        <span
+          aria-hidden="true"
+          className="absolute inset-0 flex items-end bg-accent p-5 text-[clamp(24px,2.4vw,32px)]/[1.05] font-[750] text-on-accent font-stretch-[118%] max-sm:p-2 max-sm:text-[17px] max-sm:font-stretch-[100%]"
+        >
+          {project.title}
+        </span>
+      )}
     </div>
   );
 }
 
-function ProjectLinks({ project, copy }: { project: ProjectItem; copy: ProjectsCopy }) {
-  return (
-    <>
-      {project.demoUrl && (
-        <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className={`relative z-10 ${linkClass}`}>
-          <Icon name="external" className="h-4 w-4" />
-          {copy.demo}
-        </a>
-      )}
-      {project.codeUrl && (
-        <a href={project.codeUrl} target="_blank" rel="noopener noreferrer" className={`relative z-10 ${linkClass}`}>
-          <Icon name="code" className="h-4 w-4" />
-          {copy.code}
-        </a>
-      )}
-    </>
-  );
-}
-
-export function ProjectCards({ projects }: { projects: ProjectsCopy }) {
+export function ProjectCards({ projects, ui }: { projects: Content["projects"]; ui: Content["ui"] }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  // Stays set after closing, so the dialog keeps its content while it fades out.
-  const [selected, setSelected] = useState<{ project: ProjectItem; glow: string } | null>(null);
+  const [selected, setSelected] = useState<ProjectItem | null>(null);
 
-  const open = (project: ProjectItem, glow: string) => {
+  const open = (project: ProjectItem) => {
     // The dialog has to hold the new project before it opens.
-    flushSync(() => setSelected({ project, glow }));
-    dialogRef.current?.showModal();
+    flushSync(() => setSelected(project));
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    dialog.showModal();
+    dialog.scrollTop = 0;
   };
 
   return (
     <>
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {projects.items.map((project, i) => {
-          const glow = glows[i % glows.length];
-          return (
-            <article key={project.id} className="card group flex h-full flex-col overflow-hidden p-0">
-              <div className="relative">
-                <Thumbnail project={project} copy={projects} glow={glow} variant="card" />
-                <StatusBadge project={project} copy={projects} onImage className="absolute right-3 top-3" />
-              </div>
-
-              <div className="flex flex-1 flex-col p-5">
-                <h3 className="mb-1.5 font-display text-lg font-semibold text-zinc-100 transition-colors group-hover:text-white">
+      <div className="work">
+        {projects.items.map((project) => (
+          <article key={project.id}>
+            <Thumbnail project={project} />
+            <div className="work-text">
+              <ProjectStatus project={project} copy={projects} className="mb-3" />
+              <h3>
+                <button type="button" aria-haspopup="dialog" onClick={() => open(project)}>
                   {project.title}
-                </h3>
-                <p className="mb-4 text-pretty text-sm leading-relaxed text-zinc-400">{project.desc}</p>
-
-                <ul className="mb-5 flex flex-wrap gap-1.5">
-                  {project.tags.map((tag) => (
-                    <li key={tag} className={tagClass}>
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-auto flex items-center gap-4 pt-1">
-                  {/* The ::after of this button covers the whole card, so a click anywhere opens the details. */}
-                  <button
-                    type="button"
-                    onClick={() => open(project, glow)}
-                    aria-label={`${projects.details}: ${project.title}`}
-                    aria-haspopup="dialog"
-                    className={`cursor-pointer after:absolute after:inset-0 after:rounded-2xl ${linkClass}`}
-                  >
-                    <Icon name="layers" className="h-4 w-4" />
-                    {projects.details}
-                  </button>
-                  <ProjectLinks project={project} copy={projects} />
-                </div>
-              </div>
-            </article>
-          );
-        })}
+                </button>
+              </h3>
+              <p className="mt-2 max-w-[52ch] text-pretty">{project.desc}</p>
+              <p className="mt-2 max-w-[52ch] text-base text-pretty text-muted">{project.tags.join(", ")}</p>
+              <ProjectLinks project={project} copy={projects} className="mt-3.5" />
+            </div>
+          </article>
+        ))}
       </div>
 
       <dialog
         ref={dialogRef}
-        aria-labelledby="project-dialog-title"
-        className="project-dialog"
-        // A click on the backdrop lands on the <dialog> itself; clicks inside land on its children.
-        onClick={(event) => {
+        aria-labelledby="project-title"
+        className="modal"
+        // A press on the backdrop lands on the <dialog> itself; presses inside land on its children.
+        onPointerDown={(event) => {
           if (event.target === event.currentTarget) event.currentTarget.close();
         }}
       >
         {selected && (
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => dialogRef.current?.close()}
-              aria-label={projects.close}
-              className="absolute right-4 top-4 z-10 grid h-9 w-9 cursor-pointer place-items-center rounded-full border border-white/10 bg-[#0f0f17]/80 text-zinc-300 backdrop-blur transition-colors hover:text-white"
-            >
-              <Icon name="close" className="h-4 w-4" />
-            </button>
-
-            {selected.project.images && selected.project.images.length > 1 ? (
-              // The key resets the gallery to its first slide when another project is opened.
-              <ProjectGallery
-                key={selected.project.id}
-                images={selected.project.images}
-                title={selected.project.title}
-                copy={projects}
-              />
-            ) : (
-              <Thumbnail project={selected.project} copy={projects} glow={selected.glow} variant="dialog" />
-            )}
-
-            <div className="p-6 md:p-8">
-              <div className="mb-3 flex flex-wrap items-center gap-3">
-                <h3 id="project-dialog-title" className="font-display text-2xl font-bold text-zinc-100 md:text-3xl">
-                  {selected.project.title}
-                </h3>
-                <StatusBadge project={selected.project} copy={projects} />
-              </div>
-
-              <div className="space-y-4">
-                {selected.project.details.map((paragraph) => (
-                  <p key={paragraph} className="text-pretty leading-relaxed text-zinc-300">
-                    {paragraph}
-                  </p>
-                ))}
-              </div>
-
-              {selected.project.highlights && (
-                <ul className="mt-6 space-y-3">
-                  {selected.project.highlights.map((point) => (
-                    <li key={point} className="flex gap-3 leading-relaxed text-zinc-400">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-linear-to-br from-blue-400 to-violet-500" />
-                      <span className="text-pretty">{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-
-              <ul className="mt-6 flex flex-wrap gap-1.5">
-                {selected.project.tags.map((tag) => (
-                  <li key={tag} className={tagClass}>
-                    {tag}
-                  </li>
-                ))}
-              </ul>
-
-              {(selected.project.demoUrl || selected.project.codeUrl) && (
-                <div className="mt-7 flex items-center gap-5 border-t border-white/[0.07] pt-5">
-                  <ProjectLinks project={selected.project} copy={projects} />
-                </div>
-              )}
-            </div>
-          </div>
+          // The key resets the gallery to its first picture when another project is opened.
+          <ProjectDetails
+            key={selected.id}
+            project={selected}
+            copy={projects}
+            ui={ui}
+            onClose={() => dialogRef.current?.close()}
+          />
         )}
       </dialog>
     </>

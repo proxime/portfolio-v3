@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test src/lib/contact.test.ts",
+    "test": "node --test src/lib/contact.test.ts src/lib/typography.test.ts",
     "screenshots": "node scripts/optimize-screenshots.mjs"
   },
   "dependencies": {

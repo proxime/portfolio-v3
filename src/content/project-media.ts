@@ -24,6 +24,23 @@ export const projectMedia = {
     ],
     demoUrl: "https://naszedania.pl",
   },
+  duelki: {
+    status: "live",
+    // Staged games with made-up players. The repository is private, hence no codeUrl.
+    images: [
+      "/projects/duelki.webp",
+      "/projects/duelki-chinczyk.webp",
+      "/projects/duelki-kalambury.webp",
+      "/projects/duelki-tysiac.webp",
+      "/projects/duelki-kameleon.webp",
+      "/projects/duelki-slowosplot.webp",
+      "/projects/duelki-poker.webp",
+      "/projects/duelki-statki.webp",
+      "/projects/duelki-panstwa-miasta.webp",
+      "/projects/duelki-impostor.webp",
+    ],
+    demoUrl: "https://duelki.com",
+  },
   "job-coast": {
     status: "live",
     // Taken on sample data with fictional companies; the job board in the extension shots is made up too.
@@ -92,14 +109,6 @@ export const projectMedia = {
       "/projects/budapp-wycena.webp",
       "/projects/budapp-kalkulatory.webp",
       "/projects/budapp-pracownicy.webp",
-    ],
-  },
-  "wnetrza-ai": {
-    status: "wip",
-    images: [
-      "/projects/wnetrza-ai-1.webp",
-      "/projects/wnetrza-ai-2.webp",
-      "/projects/wnetrza-ai-3.webp",
     ],
   },
 } satisfies Record<string, ProjectMedia>;
