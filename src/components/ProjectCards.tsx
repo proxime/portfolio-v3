@@ -1,19 +1,35 @@
 "use client";
 
-import Image from "next/image";
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import type { Content, ProjectItem } from "@/content/types";
 import { ProjectDetails } from "./ProjectDetails";
 import { ProjectLinks, ProjectStatus } from "./ProjectParts";
 
+/** Rendered width of a card's picture, by position in the grid (see .work in globals.css). */
+function pictureSizes(index: number) {
+  if (index === 0) return "(min-width: 900px) min(57vw, 725px), 100vw";
+  if (index < 3) return "(min-width: 900px) min(45vw, 576px), (min-width: 640px) 50vw, 100vw";
+  return "(min-width: 900px) min(30vw, 373px), (min-width: 640px) 50vw, 170px";
+}
+
 /** First screenshot, cropped from the top left corner. A project without one shows its name instead. */
-function Thumbnail({ project }: { project: ProjectItem }) {
+function Thumbnail({ project, index }: { project: ProjectItem; index: number }) {
   const image = project.images?.[0];
   return (
     <div className="shot">
       {image ? (
-        <Image src={image} alt="" fill className="object-cover object-left-top" />
+        // A plain <img>, because next/image gives no srcSet while `unoptimized` is on in next.config.ts.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={image}
+          srcSet={`${image.replace("/projects/", "/projects/thumbs/")} 800w, ${image} 1600w`}
+          sizes={pictureSizes(index)}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 size-full object-cover object-left-top"
+        />
       ) : (
         <span
           aria-hidden="true"
@@ -42,9 +58,9 @@ export function ProjectCards({ projects, ui }: { projects: Content["projects"]; 
   return (
     <>
       <div className="work">
-        {projects.items.map((project) => (
+        {projects.items.map((project, index) => (
           <article key={project.id}>
-            <Thumbnail project={project} />
+            <Thumbnail project={project} index={index} />
             <div className="work-text">
               <ProjectStatus project={project} copy={projects} className="mb-3" />
               <h3>

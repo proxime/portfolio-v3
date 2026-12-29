@@ -6,7 +6,8 @@ import type { ProjectItem } from "./types";
  *
  * - images: WebP files in /public/projects, ideally 16:10. The first is the card thumbnail;
  *   more than one turns the details dialog into a gallery. Drop a new PNG or JPEG into the folder
- *   and run `npm run screenshots` to convert it.
+ *   and run `npm run screenshots` to convert it. Run it too after changing which image is first:
+ *   the card uses a small copy from /public/projects/thumbs (a build makes missing ones by itself).
  * - codeUrl: leave out for private repositories.
  */
 type ProjectMedia = Pick<

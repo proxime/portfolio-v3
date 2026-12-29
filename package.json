@@ -4,11 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/make-thumbnails.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "test": "node --test src/lib/contact.test.ts src/lib/typography.test.ts",
-    "screenshots": "node scripts/optimize-screenshots.mjs"
+    "screenshots": "node scripts/optimize-screenshots.mjs && node scripts/make-thumbnails.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
